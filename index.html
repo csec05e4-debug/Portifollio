@@ -147,6 +147,14 @@ body.light-mode .theme-toggle,body.light-mode .admin-launch{background:#fff;colo
   certs:["AWS Solutions Architect – Associate | Amazon Web Services","AWS Cloud Practitioner | Amazon Web Services","Python Internship | Datavalley","Data Analytics Job Simulation | Deloitte · Forage","AI for Management | NPTEL","AINCAT 2026 | Assessment credential","Microsoft Learn · 45+ modules | Microsoft Learn"]
  };
  let data;try{data=JSON.parse(localStorage.getItem("jayaPortfolioData"))||initial}catch(e){data=initial}
+ // Keep existing visitor edits, while adding the verified current flagship project once.
+ if(!Array.isArray(data.projects))data.projects=initial.projects.slice();
+ if(!data.projects.some(p=>p.name==="TableTurn"))data.projects.unshift({
+  name:"TableTurn",
+  desc:"A multi-tenant cloud-kitchen ordering and operations platform for Bowlful Kitchens, focused on company and outlet setup, shared menu data, authentication and kitchen workflows. Currently in development.",
+  tags:"React, TypeScript, Node.js, Express, PostgreSQL, Prisma, Redis, BullMQ, Socket.io, Docker",
+  url:"https://github.com/csec05e4-debug/TableTurn"
+ });
  const save=()=>{try{localStorage.setItem("jayaPortfolioData",JSON.stringify(data));$("#adminStatus").textContent="Saved on this browser ✓";render()}catch(e){$("#adminStatus").textContent="Storage full. Try a smaller profile image."}};
  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const setText=(sel,val)=>{const el=$(sel);if(el)el.textContent=val};
@@ -268,4 +276,73 @@ body.light-mode .brand small,body.light-mode footer{color:#746a91}
 @media(prefers-reduced-motion:reduce){.project,.cert,.skill-group{transition:none!important}}
 </style>
 
+
+<style id="electric-obsidian-refresh">
+:root{--bg:#080b10;--panel:#111820;--panel2:#17212c;--line:rgba(170,195,215,.17);--text:#f4f8fb;--muted:#a3b1bd;--blue:#789cff;--cyan:#c7ff5e;--purple:#9d91ff;--glow:rgba(199,255,94,.16)}
+body{background:#080b10}
+.ambient{background:radial-gradient(ellipse at 78% 14%,#789cff24,transparent 38%),radial-gradient(ellipse at 8% 58%,#c7ff5e12,transparent 36%),#080b10}
+.gradient,.brand b{background:linear-gradient(100deg,#f7fbff 3%,#c7ff5e 48%,#8caaff 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{border-color:#c7ff5e40;background:#c7ff5e0b;color:#e5f5cb}
+.pulse{background:#c7ff5e;box-shadow:0 0 13px #c7ff5e}
+.btn.primary{background:linear-gradient(110deg,#a5dc42,#c7ff5e);color:#10160a;box-shadow:0 8px 30px #c7ff5e22}
+.btn.primary:hover{box-shadow:0 14px 38px #c7ff5e35}
+.btn.ghost,.nav-cta{border-color:#c7ff5e55}
+.navlinks a:hover,.navlinks a.active,.socials a:hover,.contact-link:hover{color:#c7ff5e}
+.kicker,.project-index{color:#c7ff5e}
+.project,.skill-group,.glass,.cert{background:linear-gradient(145deg,#141e28,#0d131b);border-color:rgba(160,190,210,.18)}
+.project{position:relative;transform-style:preserve-3d;will-change:transform;transition:transform .18s ease,border-color .3s,box-shadow .3s}
+.project:hover{border-color:#c7ff5e80;box-shadow:0 26px 65px #0009,0 0 35px #c7ff5e12}
+.project-art{background:radial-gradient(ellipse at 50% 90%,#c7ff5e24,transparent 60%),linear-gradient(135deg,#1c2b35,#0b1118)}
+.project:nth-child(2) .project-art{background:radial-gradient(ellipse at 50% 90%,#789cff42,transparent 58%),linear-gradient(135deg,#142a40,#0b1118)}
+.project:nth-child(3) .project-art{background:radial-gradient(ellipse at 50% 90%,#a18aff38,transparent 58%),linear-gradient(135deg,#292044,#0b1118)}
+.project-icon{transform:translateZ(34px) rotate(-8deg);border-color:#c7ff5e70;background:linear-gradient(145deg,#c7ff5e35,#16202b);box-shadow:0 18px 42px #0009,0 0 30px #c7ff5e20}
+.project-body{transform:translateZ(18px)}
+.project:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 20%,#ffffff0b 42%,transparent 62%);opacity:0;transition:opacity .25s}
+.project:hover:after{opacity:1}
+.float-chip{border-color:#c7ff5e35;background:#111a20e8}
+.orbit{border-color:#c7ff5e27}.orbit-dot{background:#c7ff5e;box-shadow:0 0 20px #c7ff5e}
+.orb-core{background:radial-gradient(circle at 35% 25%,#d8ff8d,#4e7226 48%,#101a19 80%);box-shadow:0 0 65px #c7ff5e20,inset 0 0 35px #ffffff20}
+.pill{border-color:#c7ff5e24;background:#c7ff5e0b;color:#d9e8c5}
+.cert-icon{background:linear-gradient(145deg,#8caaff,#526b35)}
+.theme-toggle,.admin-launch{border-color:#c7ff5e55}
+body.light-mode{--bg:#f4f7f3;--panel:#fff;--panel2:#edf3e8;--line:rgba(50,75,55,.16);--text:#172019;--muted:#637166;--blue:#536fd0;--cyan:#5b8f13;--purple:#7661ca;background:radial-gradient(ellipse at 10% 10%,#dff2c7,transparent 38%),radial-gradient(ellipse at 90% 30%,#dce8ff,transparent 35%),#f4f7f3;color:var(--text)}
+body.light-mode .ambient{background:radial-gradient(ellipse at 18% 18%,#dff2c7,transparent 38%),radial-gradient(ellipse at 82% 48%,#dce8ff,transparent 35%),#f4f7f3}
+body.light-mode .project,body.light-mode .skill-group,body.light-mode .glass,body.light-mode .cert{background:linear-gradient(145deg,#fff,#eef3eb);color:#172019;border-color:#dce6d7}
+body.light-mode .project-art{background:radial-gradient(ellipse at 50% 90%,#d5edb8,transparent 60%),linear-gradient(135deg,#edf5e7,#fff)}
+body.light-mode .project:nth-child(2) .project-art{background:radial-gradient(ellipse at 50% 90%,#c6d8ff,transparent 58%),linear-gradient(135deg,#e9f0ff,#fff)}
+body.light-mode .project:nth-child(3) .project-art{background:radial-gradient(ellipse at 50% 90%,#e0d2ff,transparent 58%),linear-gradient(135deg,#f2edff,#fff)}
+body.light-mode .float-chip{background:#fff;color:#33432e;border-color:#d5e3c8}
+body.light-mode .navlinks a{color:#526052}
+body.light-mode .hero p,body.light-mode .section-top p,body.light-mode .about-copy p,body.light-mode .project-body p,body.light-mode .contact-card p,body.light-mode .timeline p{color:#637166}
+@media(prefers-reduced-motion:reduce){.project{transform:none!important;transition:none!important}}
+</style>
+
+<script id="portfolio-3d-interactions">
+(()=>{
+ const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(reduce)return;
+ const attach=()=>{
+  document.querySelectorAll(".project:not([data-tilt-ready])").forEach(card=>{
+   card.dataset.tiltReady="1";
+   card.addEventListener("pointermove",e=>{
+    if(e.pointerType==="touch")return;
+    const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    const rx=(.5-y)*9,ry=(x-.5)*11;
+    card.style.transform="perspective(900px) rotateX("+rx+"deg) rotateY("+ry+"deg) translateY(-5px)";
+    card.style.setProperty("--mx",(x*100)+"%");
+    card.style.setProperty("--my",(y*100)+"%");
+   });
+   card.addEventListener("pointerleave",()=>{card.style.transform="perspective(900px) rotateX(0) rotateY(0) translateY(0)"});
+  });
+ };
+ attach();
+ const grid=document.querySelector(".project-grid");
+ if(grid)new MutationObserver(attach).observe(grid,{childList:true,subtree:true});
+ const stage=document.querySelector("#heroStage"),portrait=document.querySelector("#portrait");
+ if(stage&&portrait){
+  stage.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;portrait.style.transform="rotateY("+(x*9)+"deg) rotateX("+(-y*7)+"deg)"});
+  stage.addEventListener("pointerleave",()=>{portrait.style.transform="rotateY(0) rotateX(0)"});
+ }
+})();
+</script>
 </body></html>
